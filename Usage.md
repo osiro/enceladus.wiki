@@ -1,0 +1,93 @@
+## Connecting Enceladus to TMDb.
+
+You can easily connect Enceladus by running:
+
+```ruby
+Enceladus.connect("<YOUR TMDB API KEY>")
+```
+
+This command authenticate you api key and fetch your account configurations, such as image paths, backdrops and etc.
+
+## Finding movies
+
+You can find movies by TMDb ID or IMDb ID this way:
+
+```ruby
+Enceladus::Movie.find(550)
+# or...
+Enceladus::Movie.find("tt0137523")
+```
+
+Eventually collections of resources are paginated by TMDb API, you can navigate through the pages of resources using commands like:
+
+```ruby
+collection = Enceladus::Movie.find_by_title("Iron")
+puts collection.total_pages
+=> 20
+puts collection.total_results
+=> 1234
+puts collection.current_page
+=> 1
+
+collection.all
+=> [Movie, Movie, Movie, ..., Movie]
+
+collection.next_page # fetches resources from the next page and cache them.
+=> [Movie, Movie, Movie, ..., Movie]
+puts collection.current_page
+=> 2
+
+collection.previous_page # retrieves the cached resources or fetch from the previous page.
+=> [Movie, Movie, Movie, ..., Movie]
+puts collection.current_page
+=> 1
+
+collection.current_page = 19
+=> [Movie, Movie, Movie, ..., Movie]
+puts collection.current_page
+=> 1
+
+collection.first # returns the first movie of the current page
+=> Movie
+
+collection.last # returns the last movie of the current page
+=> Movie
+```
+
+Some other features are also available:
+
+```ruby
+Enceladus::Movie.upcoming
+```
+
+```ruby
+Enceladus::Movie.now_playing
+```
+
+```ruby
+Enceladus::Movie.popular
+```
+
+```ruby
+Enceladus::Movie.top_rated
+```
+
+```ruby
+movie = Enceladus::Movie.find(350)
+movie.similar
+```
+
+```ruby
+movie = Enceladus::Movie.find_by_title("Top Gun").first
+movie.reload # Fetches more information about the movie profile
+```
+
+```ruby
+movie = Enceladus::Movie.find("tt0137523")
+movie.cast # Returns a list of cast for the movie
+```
+
+## Exception
+Well, nothing is perfect... in case something goes wrong, Enceladus will raise ```Enceladus::Exception::Api``` or ```Enceladus::Exception::ArgumentError```.
+
+Both inherits from ```Enceladus::Exception::Base```.
