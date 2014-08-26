@@ -89,6 +89,49 @@ movie = Enceladus::Movie.find("tt0137523")
 movie.cast # Returns a list of cast for the movie
 ```
 
+## Using Accounts
+Enceladus also supports TMDb Accounts, you can use the accounts to rate and retrieve information about rated, favourited and watchlisted movies.
+
+```ruby
+movie = Enceladus::Movie.find(550)
+
+guest_account = Enceladus::GuestAccount.new
+movie.rate!(guest_account, 7.5) # Rating a movie with a guest account
+
+# Considering you've got an account already created in TMDb...
+account = Enceladus::Account.new("your_username", "your_password")
+movie.rate!(account, 8.3)
+```
+
+Having an account allows you to...
+
+Manage your watchlist:
+
+```ruby
+account.add_to_watchlist!(23444)
+account.remove_from_watchlist!(23444)
+
+account.watchlist
+=> [Movie, Movie, ..., Movie]
+```
+
+Manage favourite movies:
+
+```ruby
+account.favorite_movie!(23444)
+account.unfavorite_movie!(23444)
+
+account.favorite_movies
+=> [Movie, Movie, ..., Movie]
+```
+
+Retrieve movies you rated:
+
+```ruby
+account.rated_movies
+=> [Movie, Movie, ..., Movie]
+```
+
 ## Exceptions
 Well, nothing is perfect... in case something goes wrong, Enceladus will raise ```Enceladus::Exception::Api``` or ```Enceladus::Exception::ArgumentError```.
 
