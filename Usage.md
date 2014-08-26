@@ -6,6 +6,8 @@ You can easily connect Enceladus by running:
 Enceladus.connect("<YOUR TMDB API KEY>")
 ```
 
+If you don't have a Api Key yet, [sign up](https://www.themoviedb.org/account/signup) to TMDb and request one.
+
 This command authenticate you api key and fetch your account configurations, such as image paths, backdrops and etc.
 
 ## Finding movies
