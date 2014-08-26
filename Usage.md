@@ -87,7 +87,7 @@ movie = Enceladus::Movie.find("tt0137523")
 movie.cast # Returns a list of cast for the movie
 ```
 
-## Exception
+## Exceptions
 Well, nothing is perfect... in case something goes wrong, Enceladus will raise ```Enceladus::Exception::Api``` or ```Enceladus::Exception::ArgumentError```.
 
 Both inherits from ```Enceladus::Exception::Base```.
