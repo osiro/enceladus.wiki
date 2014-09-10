@@ -1,6 +1,6 @@
 Here's a list of all TMDb features and all the ones Enceladus supports so far...
 
-The features marked as √ are the ones supported by Enceladus.
+The features marked as √ are the ones supported by the most recent version of Enceladus.
 
   * General Features
     * Top rated movies √
