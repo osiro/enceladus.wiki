@@ -34,7 +34,7 @@ The features marked as √ are the ones supported by Enceladus.
       * Primary info √
       * Alternative titles
       * Cast √
-      * Crew
+      * Crew √
       * Images (posters, backdrops) √
       * Plot keywords
       * Release information √
@@ -86,9 +86,9 @@ The features marked as √ are the ones supported by Enceladus.
       * Images (profile)
       * Tagged images
   * Company Features
-    * Search
-    * Get details
-      * Get movies
+    * Search √
+    * Get details √
+      * Get movies √
   * List Features
     * Search
     * Get list movies
