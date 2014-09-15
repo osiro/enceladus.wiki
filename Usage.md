@@ -10,6 +10,8 @@ If you don't have a Api Key yet, [sign up](https://www.themoviedb.org/account/si
 
 This command authenticate you api key and fetch your account configurations, such as image paths, backdrops and etc.
 
+Here are just some usage examples, but check out [the full documentation](http://www.rubydoc.info/github/osiro/enceladus/master/frames) if you want to know how to use other features.
+
 ## Finding movies
 
 You can find movies by TMDb ID or IMDb ID this way:
@@ -87,6 +89,21 @@ movie.reload # Fetches more information about the movie profile
 ```ruby
 movie = Enceladus::Movie.find("tt0137523")
 movie.cast # Returns a list of cast for the movie
+=> [Enceladus::Cast, Enceladus::Cast, ..., Enceladus::Cast]
+movie.genres
+=> [Enceladus::Genre, Enceladus::Genre, ...]
+
+# The same for...
+movie.spoken_languagues
+movie.production_countries
+movie.production_companies
+
+# Also...
+movie.youtube_trailers
+=> [<Enceladus::YouTubeTrailer @name="Trailer 1", @size="HD", @source="SUXWAEX2jlg", @type="Trailer">]
+
+movie.youtube_trailers.first.link
+=> <URI::HTTPS:0x007fe05c9563e0 URL:https://www.youtube.com/watch?v=SUXWAEX2jlg>
 ```
 
 ## Using Accounts
@@ -132,6 +149,18 @@ account.rated_movies
 => [Movie, Movie, ..., Movie]
 ```
 
+## Production Companies
+
+You can search for companies by running:
+
+```ruby
+marvel = Enceladus::ProductionCompany.find_by_name("Marvel").first
+
+# And also fetch for company's movies.
+
+marvel.movies
+=> [Movie(@title="Thor"), Movie(@title="Captain America"), Movie(@title="Iron Man")]
+```
 ## Exceptions
 Well, nothing is perfect... in case something goes wrong, Enceladus will raise ```Enceladus::Exception::Api``` or ```Enceladus::Exception::ArgumentError```.
 
