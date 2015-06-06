@@ -3,7 +3,7 @@
 You can easily connect Enceladus by running:
 
 ```ruby
-Enceladus.connect("<YOUR TMDB API KEY>")
+Enceladus.connect("YOUR TMDB API KEY", { include_image_language: "pt", language: "en,null", include_adult: true })
 ```
 
 If you don't have a Api Key yet, [sign up](https://www.themoviedb.org/account/signup) to TMDb and request one.
