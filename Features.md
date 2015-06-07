@@ -25,7 +25,7 @@ The features marked as √ are the ones supported by the most recent version of 
     * Add/remove a movie to your watch list √
   * Guest Session Features (no sign up required)
     * Rate a movie √
-    * Get a list of rated movies
+    * Get a list of rated movies √
   * Movie Features
     * Search: Search for movies with a text query. √
     * Discover: Search for movies based on data. Movies are queryable by fields like average rating, certifications, release dates and genres.
